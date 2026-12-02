@@ -8,7 +8,7 @@ export function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <DatabaseProvider>
+        <DatabaseProvider skipSeed={false}>
           <RouterProvider router={router} />
         </DatabaseProvider>
       </AuthProvider>

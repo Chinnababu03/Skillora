@@ -81,10 +81,19 @@ export async function hydrateFromFirestore(
           }
         }
       });
-    } else {
-      // Brand new user: seed starter curriculum and push to Firestore
-      await seedStarterWorkspaceIfEmpty(db);
-      await pushAllTablesToFirestore(db, user.uid);
+    }
+
+    const hasCurriculum =
+      (loadedByTable.roles?.length ?? 0) > 0 ||
+      (loadedByTable.learningPaths?.length ?? 0) > 0 ||
+      (loadedByTable.courses?.length ?? 0) > 0;
+
+    if (!hasCurriculum) {
+      // Seed starter curriculum if user has no roles, journeys, or courses yet
+      const seedRes = await seedStarterWorkspaceIfEmpty(db);
+      if (seedRes.seeded) {
+        await pushAllTablesToFirestore(db, user.uid);
+      }
     }
 
     return { ok: true };
