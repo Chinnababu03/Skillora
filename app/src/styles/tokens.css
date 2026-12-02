@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Stitch Brand Palette */
+  --color-navy: #17233d;
+  --color-purple: #705cff;
+  --color-lime: #b9f36a;
+  --color-sky: #5cc8ff;
+  --color-amber: #ffb454;
+  --color-cloud: #f1f3ff;
+
+  /* Semantic tokens — Light mode (Stitch Skillora Design System) */
+  --color-bg: #f1f3ff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #e9edff;
+  --color-surface-nav: #17233d;
+  --color-text: #0e1b35;
+  --color-text-muted: #474555;
+  --color-primary: #573fe5;
+  --color-primary-hover: #705cff;
+  --color-primary-foreground: #ffffff;
+  --color-success: #426900;
+  --color-achievement: #b9f36a;
+  --color-achievement-foreground: #112000;
+  --color-info: #00658b;
+  --color-warning: #865300;
+  --color-border: #d5d2e4;
+  --color-ring: #573fe5;
+
+  /* Typography */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation & motion */
+  --shadow-card: 0 1px 2px 0 rgb(14 27 53 / 0.04), 0 1px 3px 0 rgb(14 27 53 / 0.03);
+  --shadow-elevated: 0 10px 25px -5px rgb(14 27 53 / 0.12), 0 4px 10px -6px rgb(14 27 53 / 0.06);
+  --animate-fade-in: fade-in 0.15s ease-out;
+  --animate-slide-up: slide-up 0.18s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+.dark {
+  --color-bg: #06122c;
+  --color-surface: #0e1b35;
+  --color-surface-elevated: #131f39;
+  --color-surface-nav: #020d27;
+  --color-text: #d9e2ff;
+  --color-text-muted: #c8c4d8;
+  --color-primary: #705cff;
+  --color-primary-hover: #8270ff;
+  --color-primary-foreground: #ffffff;
+  --color-success: #9fd752;
+  --color-achievement: #558400;
+  --color-achievement-foreground: #f4f6fb;
+  --color-info: #7cd0ff;
+  --color-warning: #ffb961;
+  --color-border: #29344f;
+  --color-ring: #c6bfff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
