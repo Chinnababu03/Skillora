@@ -8,14 +8,17 @@ on:
   workflow_dispatch:
 
 env:
-  GCP_PROJECT_ID: skillora-app-2612021309
+  GCP_PROJECT_ID: skillora-261203
   GCP_REGION: us-central1
   SERVICE_NAME: skillora
-  IMAGE_URI: us-central1-docker.pkg.dev/skillora-app-2612021309/skillora/web:${{ github.sha }}
+  IMAGE_URI: us-central1-docker.pkg.dev/skillora-261203/skillora/web:${{ github.sha }}
 
 jobs:
   test-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout repository
@@ -42,7 +45,8 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          workload_identity_provider: projects/505381242642/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: github-deployer@skillora-261203.iam.gserviceaccount.com
 
       - name: Setup Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
